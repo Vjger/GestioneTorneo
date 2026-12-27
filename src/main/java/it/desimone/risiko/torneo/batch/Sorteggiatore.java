@@ -1415,7 +1415,7 @@ public class Sorteggiatore {
 	//Determino il numero di semifinali che dipendono da due fattori
 	//1) Il numero di semifinali previste in base alle soglie ed agli iscritti
 	//2) Il numero di partecipanti (qualora la soglia prevista dal punto 1) sia troppo alta).
-	private static int numeroSemiFinaliMasterORaduni(TipoTorneo tipoTorneo, int iscritti, int partecipanti){
+	public static int numeroSemiFinaliMasterORaduni(TipoTorneo tipoTorneo, int iscritti, int partecipanti){
 		List<Integer> soglie = null;
 		if (tipoTorneo == TipoTorneo.RadunoNazionale){
 			soglie = SOGLIE_PER_RADUNI;
@@ -1437,7 +1437,7 @@ public class Sorteggiatore {
 			}
 		}
 		if (overbooking) result = soglie.size();
-
+		MyLogger.getLogger().info("TipoTorneo: "+tipoTorneo+" - numero iscritti: "+iscritti+" - numero partecipanti: "+partecipanti+" - numero semifinali: "+result*4);
 		return result*4;
 	}
 	
